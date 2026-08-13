@@ -365,6 +365,22 @@
     clearTimeout(hideTimer);
     notif.classList.remove('show');
   });
+
+  // Gerçek tam ekran: ilk dokunuşta sistem durum/gezinme çubuklarını gizle
+  function goFullscreen(){
+    const el = document.documentElement;
+    const req = el.requestFullscreen || el.webkitRequestFullscreen || el.mozRequestFullScreen || el.msRequestFullscreen;
+    if (req) {
+      req.call(el).catch(()=>{});
+    }
+  }
+  ['touchstart','click'].forEach(evt=>{
+    document.addEventListener(evt, goFullscreen, { once:true, passive:true });
+  });
+  // Standalone modda (ana ekrandan açılmışsa) sayfa yüklenir yüklenmez dene
+  if (window.matchMedia('(display-mode: standalone)').matches || window.navigator.standalone) {
+    window.addEventListener('load', goFullscreen);
+  }
 </script>
 </body>
 </html>
